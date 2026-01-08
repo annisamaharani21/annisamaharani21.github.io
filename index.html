@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cireng isi renyah dan risol mayo creamy. Basreng pedas nendang. Siap antar Surabaya.">
+    <meta name="keywords" content="cireng isi, risol mayo, basreng pedas, cemilan goreng, jajanan Indonesia, pesan online, Surabaya">
+    <meta name="author" content="Basreng Pedas Surabaya">
+    <title>Cemilan Nusantara — Lebih Isi. Lebih Garing.</title>
+
+    <!-- Fonts: Nunito (Rounded Sans) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #FF7A00; /* Oranye Hangat */
+            --primary-dark: #e56c00;
+            --secondary: #FFF8F0; /* Krem Muda */
+            --text-main: #2D3436; /* Abu Gelap */
+            --text-light: #636e72;
+            --white: #ffffff;
+            --shadow: 0 8px 24px rgba(255, 122, 0, 0.15);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: 0.2s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--secondary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px; /* Space for sticky mobile CTA */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-main);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: 'Nunito', sans-serif;
+            transition: all var(--transition);
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .section {
+            padding: 40px 0;
+            display: none; /* Hidden by default for SPA feel */
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block; /* Show active section */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .text-center { text-align: center; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-4 { margin-bottom: 2rem; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 12px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-item {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            color: var(--primary);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+
+        .hero-benefits {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .benefit-tag {
+            background: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .video-container {
+            margin-top: 30px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            aspect-ratio: 9/16;
+            background: #000;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- MENU SECTION --- */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .filter-btn {
+            background: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--text-light);
+            border: 1px solid #eee;
+            white-space: nowrap;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform var(--transition);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .menu-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 16px;
+        }
+
+        .menu-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .menu-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            height: 2.5em; /* Limit to ~2 lines */
+            overflow: hidden;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .menu-price {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* --- FLYER SECTION --- */
+        .flyer-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .flyer-img {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1/1;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- ORDER SECTION --- */
+        .order-form {
+            background: #fff;
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .payment-option {
+            flex: 1;
+        }
+
+        .payment-option input {
+            display: none;
+        }
+
+        .payment-option label {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .payment-option input:checked + label {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-card {
+            background: #fff;
+            padding: 32px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--white);
+            padding: 40px 0 100px 0; /* Extra padding for mobile sticky CTA */
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .footer-link:hover { color: var(--primary); }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* --- STICKY MOBILE CTA --- */
+        .sticky-mobile-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            padding: 12px 20px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+            display: none; /* Hidden on desktop */
+        }
+
+        @media (max-width: 768px) {
+            .sticky-mobile-cta {
+                display: flex;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-links {
+                display: none; /* Simplification for mobile demo: use footer links or simple scroll */
+            }
+            /* Create a bottom nav for mobile instead of top hidden links */
+            .mobile-bottom-nav {
+                display: flex !important;
+                position: fixed;
+                bottom: 70px; /* Above sticky CTA */
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0,0,0,0.8);
+                backdrop-filter: blur(4px);
+                border-radius: 30px;
+                padding: 8px 16px;
+                gap: 16px;
+                z-index: 900;
+            }
+            .mobile-bottom-nav span {
+                color: #fff;
+                font-size: 0.85rem;
+                font-weight: 600;
+                cursor: pointer;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-bottom-nav { display: none; }
+            body { padding-bottom: 0; }
+            footer { padding-bottom: 40px; }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-height: 90vh;
+            border-radius: 8px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">BasrengPedas</div>
+            <nav class="nav-links">
+                <div class="nav-item active" onclick="navigateTo('home')">Home</div>
+                <div class="nav-item" onclick="navigateTo('menu')">Menu</div>
+                <div class="nav-item" onclick="navigateTo('flyer')">Flyer</div>
+                <div class="nav-item" onclick="navigateTo('gallery')">Galeri</div>
+                <div class="nav-item" onclick="navigateTo('about')">Tentang</div>
+            </nav>
+            <!-- Desktop CTA -->
+            <button class="btn btn-primary btn-sm" onclick="navigateTo('order')" style="display: none; @media(min-width:769px){display:flex;}">
+                Pesan Sekarang
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation (Floating Bubble) -->
+    <div class="mobile-bottom-nav">
+        <span onclick="navigateTo('home')">Home</span>
+        <span onclick="navigateTo('menu')">Menu</span>
+        <span onclick="navigateTo('order')">Pesan</span>
+    </div>
+
+    <main class="container">
+
+        <!-- HOME SECTION -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1 class="hero-title">Cemilan Nusantara.<br><span style="color:var(--primary)">Lebih Isi. Lebih Garing.</span></h1>
+                <p class="hero-subtitle">Cireng isi & Risol mayo — goreng panas, rasa nendang.</p>
+                
+                <div style="display: flex; gap: 12px; justify-content: center; margin-bottom: 24px;">
+                    <button class="btn btn-primary" onclick="navigateTo('menu')">Lihat Menu</button>
+                    <button class="btn btn-outline" onclick="navigateTo('flyer')">Lihat Flyer</button>
+                </div>
+
+                <div class="hero-benefits">
+                    <div class="benefit-tag">🔥 Siap Antar</div>
+                    <div class="benefit-tag">🤤 Pilihan Isi Unik</div>
+                    <div class="benefit-tag">💰 Harga Ramah</div>
+                </div>
+                
+                <!-- YouTube Embed -->
+                <div class="video-container">
+                    <!-- Converted short link to embed format -->
+                    <iframe src="https://www.youtube.com/embed/eIBEO49gaVE?controls=0&mute=1&loop=1&playlist=eIBEO49gaVE&autoplay=1" title="Basreng Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU SECTION -->
+        <section id="menu" class="section">
+            <div class="text-center mb-4">
+                <h2>Menu Favorit</h2>
+                <p class="text-light">Pilih snack favoritmu, ada paket hemat lho!</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterMenu('all')">Semua</button>
+                <button class="filter-btn" onclick="filterMenu('basreng')">Basreng</button>
+                <button class="filter-btn" onclick="filterMenu('cireng')">Cireng</button>
+                <button class="filter-btn" onclick="filterMenu('risol')">Risol</button>
+                <button class="filter-btn" onclick="filterMenu('paket')">Paket Hemat</button>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Basreng Item -->
+                <div class="menu-card" data-category="basreng">
+                    <img src="https://z-cdn-media.chatglm.cn/files/f7a6e6b0-fc02-4363-8622-4c99689bdc6e.jpeg?auth_key=1867858075-ee1ba17a64534f6eabd31719900b6623-0-9cc2e6c75c3dfce0e5e852a7fb451066" alt="Basreng Pedas" class="menu-img">
+                    <div class="menu-info">
+                        <h3 class="menu-title">Basreng Pedas</h3>
+                        <p class="menu-desc">Bakso renyah dengan bumbu pedas yang bikin nagih. Cocok buat teman nongkrong.</p>
+                        <div class="menu-footer">
+                            <span class="menu-price">Rp 15.000</span>
+                            <button class="btn btn-primary btn-sm" onclick="preOrder('Basreng Pedas')">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cireng Item (Reusing close up image for demo) -->
+                <div class="menu-card" data-category="cireng">
+                    <img src="https://z-cdn-media.chatglm.cn/files/5f59b1ee-5fe2-43a6-a939-a22a3d99287a.jpeg?auth_key=1867858075-4a90723fedf44c458cf3f9e10af37834-0-4f9cd2eb199da44a26378d492a9b6674" alt="Cireng Isi" class="menu-img">
+                    <div class="menu-info">
+                        <h3 class="menu-title">Cireng Isi Ayam</h3>
+                        <p class="menu-desc">Luar renyah, dalam lembut dengan isian ayam suir pedas melimpah.</p>
+                        <div class="menu-footer">
+                            <span class="menu-price">Rp 10.000</span>
+                            <button class="btn btn-primary btn-sm" onclick="preOrder('Cireng Isi Ayam')">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risol Item -->
+                <div class="menu-card" data-category="risol">
+                    <img src="https://z-cdn-media.chatglm.cn/files/ab72dab3-6215-43de-894b-9f824bcd29c7.jpeg?auth_key=1867858075-2231b8cf14564098b3f49b9b8ce1f0db-0-1ac25ec3710da82a45baf0e48bfda8fe" alt="Risol Mayo" class="menu-img">
+                    <div class="menu-info">
+                        <h3 class="menu-title">Risol Mayo</h3>
+                        <p class="menu-desc">Kulit risol renyah berpadu dengan saus mayo creamy yang menggoda selera.</p>
+                        <div class="menu-footer">
+                            <span class="menu-price">Rp 12.000</span>
+                            <button class="btn btn-primary btn-sm" onclick="preOrder('Risol Mayo')">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paket Item -->
+                <div class="menu-card" data-category="paket">
+                    <img src="https://z-cdn-media.chatglm.cn/files/15791428-6950-4a56-9e0d-e92cea4c611f.jpeg?auth_key=1867858075-15d03f4ca4e348dca1bd8f09e945477d-0-b72ce9641fa5702e7d56d50f6f6af3d2" alt="Paket Komplit" class="menu-img">
+                    <div class="menu-info">
+                        <h3 class="menu-title">Paket Nagih (5 pcs)</h3>
+                        <p class="menu-desc">Campur Basreng, Cireng, dan Risol. Saus mayo + sambal extra.</p>
+                        <div class="menu-footer">
+                            <span class="menu-price">Rp 35.000</span>
+                            <button class="btn btn-primary btn-sm" onclick="preOrder('Paket Nagih')">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLYER SECTION -->
+        <section id="flyer" class="section">
+            <div class="text-center mb-4">
+                <h2>Flyer Promo</h2>
+                <p class="text-light">Cocok untuk warung, event, atau reseller.</p>
+            </div>
+            
+            <div class="flyer-container">
+                <!-- Using the first image which is the poster -->
+                <img src="https://z-cdn-media.chatglm.cn/files/f7a6e6b0-fc02-4363-8622-4c99689bdc6e.jpeg?auth_key=1867858075-ee1ba17a64534f6eabd31719900b6623-0-9cc2e6c75c3dfce0e5e852a7fb451066" alt="Basreng Pedas Flyer" class="flyer-img">
+                
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <!-- Linking to Google Drive as requested -->
+                    <a href="https://drive.google.com/drive/folders/1FBQWJvKfW40_zN8iwbxQpBs4UMj2PcsJ" target="_blank" class="btn btn-primary">
+                        📂 Buka Google Drive (Aset & Flyer)
+                    </a>
+                    <button class="btn btn-outline" onclick="alert('File PDF akan diunduh dari folder Google Drive.')">
+                        📥 Download PDF (A4)
+                    </button>
+                </div>
+                <p style="margin-top: 16px; font-size: 0.85rem; color: #888;">Tersedia versi Story/IG di dalam folder.</p>
+            </div>
+        </section>
+
+        <!-- GALLERY SECTION -->
+        <section id="gallery" class="section">
+            <div class="text-center mb-4">
+                <h2>Galeri Makanan</h2>
+                <p class="text-light">Intip tekstur renyah dan saus melelehnya.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Images from the prompt -->
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://z-cdn-media.chatglm.cn/files/5f59b1ee-5fe2-43a6-a939-a22a3d99287a.jpeg?auth_key=1867858075-4a90723fedf44c458cf3f9e10af37834-0-4f9cd2eb199da44a26378d492a9b6674" alt="Close up basreng pedas dengan saus">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://z-cdn-media.chatglm.cn/files/ab72dab3-6215-43de-894b-9f824bcd29c7.jpeg?auth_key=1867858075-2231b8cf14564098b3f49b9b8ce1f0db-0-1ac25ec3710da82a45baf0e48bfda8fe" alt="Suasana makan cemilan pedas">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://z-cdn-media.chatglm.cn/files/15791428-6950-4a56-9e0d-e92cea4c611f.jpeg?auth_key=1867858075-15d03f4ca4e348dca1bd8f09e945477d-0-b72ce9641fa5702e7d56d50f6f6af3d2" alt="Kemasan dan penyajian basreng">
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 20px;">
+                <a href="https://drive.google.com/drive/folders/1FBQWJvKfW40_zN8iwbxQpBs4UMj2PcsJ" class="btn btn-outline btn-sm">Lihat Semua di Drive</a>
+            </div>
+        </section>
+
+        <!-- ORDER SECTION -->
+        <section id="order" class="section">
+            <div class="text-center mb-4">
+                <h2>Pesanan Kamu</h2>
+                <p class="text-light">Isi form, kami bantu proses via WhatsApp.</p>
+            </div>
+
+            <div class="order-form">
+                <form id="waForm" onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nama Kamu</label>
+                        <input type="text" id="name" class="form-input" placeholder="Contoh: Budi" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Pilihan Menu</label>
+                        <select id="menu" class="form-select" required>
+                            <option value="" disabled selected>Pilih Snack...</option>
+                            <option value="Basreng Pedas (Rp15.000)">Basreng Pedas (Rp15.000)</option>
+                            <option value="Cireng Isi Ayam (Rp10.000)">Cireng Isi Ayam (Rp10.000)</option>
+                            <option value="Risol Mayo (Rp12.000)">Risol Mayo (Rp12.000)</option>
+                            <option value="Paket Nagih (Rp35.000)">Paket Nagih (Rp35.000)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Jumlah</label>
+                        <input type="number" id="qty" class="form-input" value="1" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Metode Pembayaran</label>
+                        <div class="payment-options">
+                            <div class="payment-option">
+                                <input type="radio" name="payment" id="cod" value="COD" checked>
+                                <label for="cod">COD (Bayar ditempat)</label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" name="payment" id="transfer" value="Transfer">
+                                <label for="transfer">Transfer</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Alamat Pengiriman</label>
+                        <textarea id="address" class="form-input" rows="2" placeholder="Nama jalan, nomor rumah, patokan..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <span>📤 Kirim Pesanan ke WhatsApp</span>
+                    </button>
+                    
+                    <p style="margin-top: 12px; font-size: 0.8rem; text-align: center; color: #888;">
+                        Estimasi siap: 15-30 menit (tergantung antrian).
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section">
+            <div class="about-card">
+                <h2 class="mb-2">Tentang Kami</h2>
+                <p style="color: var(--text-light); margin-bottom: 24px;">
+                    Berawal dari resep keluarga turun temurun, kami berkomitmen menyajikan cemilan goreng yang berkualitas. Bahan baku segar dipilih setiap hari untuk menjamin kerenyahan dan keamanan pangan. Janji kami: <strong>Renyah, Pedas Nagih, dan Higienis.</strong>
+                </p>
+
+                <div style="border-top: 1px solid #eee; padding-top: 20px;">
+                    <h4 style="margin-bottom: 8px;">Kontak</h4>
+                    <p class="mb-2">📍 Semolowaru 21, Surabaya</p>
+                    <p class="mb-2">📞 +62 8880 9234</p>
+                    <p>✉️ halo@basrengpedas.com</p>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/eIBEO49gaVE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 8px;"></iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" onclick="navigateTo('home')" class="footer-link">Home</a>
+                <a href="#" onclick="navigateTo('menu')" class="footer-link">Menu</a>
+                <a href="#" onclick="navigateTo('flyer')" class="footer-link">Flyer</a>
+                <a href="#" onclick="navigateTo('order')" class="footer-link">Pesan</a>
+                <a href="https://drive.google.com/drive/folders/1FBQWJvKfW40_zN8iwbxQpBs4UMj2PcsJ" target="_blank" class="footer-link">Google Drive</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Basreng Pedas Surabaya. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE CTA -->
+    <div class="sticky-mobile-cta">
+        <a href="https://wa.me/62888809234" class="btn btn-primary" style="width: 100%; border-radius: 8px;">
+            📱 Pesan via WhatsApp
+        </a>
+    </div>
+
+    <!-- LIGHTBOX OVERLAY -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Gallery Preview">
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- Navigation Logic (SPA Feel) ---
+        function navigateTo(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target section
+            document.getElementById(pageId).classList.add('active');
+
+            // Update Header Nav Active State
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if(item.innerText.toLowerCase().includes(pageId) || (pageId === 'home' && item.innerText === 'Home')) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // --- Menu Filter ---
+        function filterMenu(category) {
+            // Update buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter items
+            document.querySelectorAll('.menu-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- Pre-Order Shortcut (Directs to form with selection) ---
+        function preOrder(menuName) {
+            navigateTo('order');
+            const select = document.getElementById('menu');
+            select.value = menuName;
+            // Highlight the field briefly
+            select.style.borderColor = 'var(--primary)';
+            setTimeout(() => select.style.borderColor = '#ddd', 1000);
+        }
+
+        // --- Submit Order (WhatsApp Logic) ---
+        function submitOrder(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const menu = document.getElementById('menu').value;
+            const qty = document.getElementById('qty').value;
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            const address = document.getElementById('address').value;
+
+            const phoneNumber = "62888809234"; // From Flyer
+
+            const text = `Halo Basreng Pedas, saya mau pesan:%0A%0A` +
+                         `👤 Nama: ${name}%0A` +
+                         `🍜 Menu: ${menu}%0A` +
+                         `🔢 Jumlah: ${qty} pcs%0A` +
+                         `💰 Pembayaran: ${payment}%0A` +
+                         `📍 Alamat: ${address}%0A%0A` +
+                         `Mohon diproses ya!`;
+
+            const url = `https://wa.me/${phoneNumber}?text=${text}`;
+            window.open(url, '_blank');
+        }
+
+        // --- Lightbox Logic ---
+        function openLightbox(element) {
+            const imgSrc = element.querySelector('img').src;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Init: Show Home by default
+        // (Handled by HTML 'active' class on Home section)
+    </script>
+</body>
+</html>
